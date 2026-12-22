@@ -1,14 +1,14 @@
 function [bx,by] = gnode_polygon(gp)
-% gnode_polygon: boundary of a G-node (source - neck - tail), in micrometres.
+% gnode_polygon: boundary of a G-node (source - node - tail), in micrometres.
 %
 %  [bx,by] = gnode_polygon(gp)
 %  gp.H      width of source and tail (um)
 %  gp.Ls     source length (um)
-%  gp.Ln     neck (node) length (um); 0 -> plain rectangle (w/o node control)
-%  gp.wn     neck width (um)
+%  gp.Ln     node length (um); 0 -> plain rectangle (no node control)
+%  gp.wn     node width (um)
 %  gp.Lt     tail length (um)
 %  gp.r_out  fillet radius at the 4 outer corners (um, 0 = sharp)
-%  gp.r_neck fillet radius at the 8 neck corners (um, 0 = sharp)
+%  gp.r_node fillet radius at the 8 node corners (um, 0 = sharp)
 %
 % x runs along the pattern (source at x=0), y across it (centred at 0).
 % Output is counter-clockwise and open (last point not repeated).
@@ -23,8 +23,8 @@ else
     a=Ls; b=Ls+Ln;
     P = [0 -H/2; a -H/2; a -wn/2; b -wn/2; b -H/2; L -H/2; ...
          L  H/2; b  H/2; b  wn/2; a  wn/2; a  H/2; 0  H/2];
-    R = [gp.r_out gp.r_neck gp.r_neck gp.r_neck gp.r_neck gp.r_out ...
-         gp.r_out gp.r_neck gp.r_neck gp.r_neck gp.r_neck gp.r_out];
+    R = [gp.r_out gp.r_node gp.r_node gp.r_node gp.r_node gp.r_out ...
+         gp.r_out gp.r_node gp.r_node gp.r_node gp.r_node gp.r_out];
 end
 
 n=size(P,1); bx=[]; by=[];

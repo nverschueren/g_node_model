@@ -1,7 +1,7 @@
 %% Minimal run of the finite differences of the gnode.
 %First the mesh is constructed
 clear all; close all
-nl=200; m=0.4;% nl: neck length and  m, mesh size of the g-node in micrometres
+nl=200; m=0.4;% nl: node length and  m, mesh size of the g-node in micrometres
 mesh=gnode_mesh(nl,m); %Boundaries are created via gnode_polygon
 triplot(mesh.tri,mesh.x,mesh.y); axis equal
 % 2nd: create the fem matrices K, and Mass

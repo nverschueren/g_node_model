@@ -5,12 +5,12 @@ function [E, n, R] = karma_fem(E, n, I, Mass, K, par, T, roi)
 %   [E, n]    = karma_fem(E0, n0, I, Mass, K, par, T)
 %   [E, n, R] = karma_fem(E0, n0, I, Mass, K, par, T, roi)
 %
-%   E0, n0  initial fields at the mesh nodes (column vectors)
-%   I       external current I_ext at the nodes
+%   E0, n0  initial fields at the mesh points (column vectors)
+%   I       external current I_ext at the mesh points
 %   Mass, K mass and stiffness matrices (fem_matrices.m)
 %   par     struct with fields D, dt, Estar, M (Karma exponent), delta, eps, nb
 %   T       integration time
-%   roi     (optional) struct with fields W (np-by-nroi, columns = node weights
+%   roi     (optional) struct with fields W (np-by-nroi, columns = mesh-point weights
 %           of each region of interest, each summing to 1) and every (time
 %           units between records); R(k, j) = mean of E over ROI j at record k
 %

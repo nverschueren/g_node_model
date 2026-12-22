@@ -5,11 +5,11 @@ function roi = gnode_kymo(mesh, w, varargin)
 %   roi = gnode_kymo(mesh, w)
 %   roi = gnode_kymo(mesh, w, 'nbins', 40, 'every', 1)
 %
-%   mesh   G-node mesh (gnode_mesh.m);  w  node areas (3rd output of fem_matrices.m)
+%   mesh   G-node mesh (gnode_mesh.m);  w  mesh-point areas (3rd output of fem_matrices.m)
 %   nbins  number of bins along x (default 40, i.e. ~2 model units each)
 %   every  time between records (default 1 time unit)
 %
-%   roi.W      nodes-by-bins weights: column k averages E over bin k (area-weighted)
+%   roi.W      mesh points-by-bins weights: column k averages E over bin k (area-weighted)
 %   roi.every  recording interval
 %   roi.xc     bin centres (model units), for plotting
 %

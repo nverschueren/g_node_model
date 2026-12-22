@@ -6,7 +6,7 @@ function [Mass, K, w] = fem_matrices(mesh)
 %   Mass  consistent mass matrix,  Mass_ij = integral(phi_i phi_j)
 %   K     stiffness matrix,        K_ij = integral(grad phi_i . grad phi_j)
 %         (isotropic, unit diffusion; multiply by D in the time stepper)
-%   w     lumped mass (area associated with each node), for averages
+%   w     lumped mass (area associated with each mesh point), for averages
 %
 %   With these, the weak form of  E_t = D Lap(E) + f  with no-flux boundaries
 %   is  Mass dE/dt = -D K E + Mass f.  The no-flux condition is natural in this

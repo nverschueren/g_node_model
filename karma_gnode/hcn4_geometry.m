@@ -1,5 +1,5 @@
 function h = hcn4_geometry(mesh, varargin)
-%HCN4_GEOMETRY  HCN4 level predicted from local geometry at every mesh node.
+%HCN4_GEOMETRY  HCN4 level predicted from local geometry at every mesh point.
 %
 %   h = hcn4_geometry(mesh)
 %   h = hcn4_geometry(mesh, 'R_um', 180, 'coef', [-0.12 2.90 -0.77], 'wall_um', 30)
@@ -8,9 +8,9 @@ function h = hcn4_geometry(mesh, varargin)
 %   (R^2 = 0.72; gnode_fem/hcn4_analysis/fit_geometry.py):
 %       h = a + b*conf + c*exp(-d_wall/30 um)
 %   conf   = confinement: 1 - fraction of a disc of radius R (180 um) around the
-%            point that lies inside the pattern (high at pattern ends, in the neck)
+%            point that lies inside the pattern (high at pattern ends, in the node)
 %   d_wall = distance to the nearest wall
-%   The same rule applies to any outline (any neck length). h is clipped at 0.1.
+%   The same rule applies to any outline (any node length). h is clipped at 0.1.
 
 p = inputParser;
 addParameter(p, 'R_um', 180); addParameter(p, 'coef', [-0.12 2.90 -0.77]);
@@ -26,7 +26,7 @@ ox = r.*cos(th); oy = r.*sin(th);
 np = numel(mesh.x); inside = zeros(np, 1);
 for i0 = 1:500:np
     ii = i0:min(i0 + 499, np);
-    PX = mesh.x(ii) + ox'; PY = mesh.y(ii) + oy';         % (nodes x n_disc)
+    PX = mesh.x(ii) + ox'; PY = mesh.y(ii) + oy';         % (mesh points x n_disc)
     inside(ii) = mean(reshape(inpolygon(PX(:), PY(:), mesh.bx, mesh.by), size(PX)), 2);
 end
 conf = 1 - inside;
